@@ -19,13 +19,13 @@ export const AFFILIATE = {
   // https://www.play-asia.com/?affiliate_id=XXXXXXX
   playAsiaTag: '6032549',
 
-  // CDJapan affiliate program — approved (Affiliate ID: A664570).
-  // TEMP: using a query-param fallback until we confirm the exact
-  // tracking link format from the CDJapan dashboard's link-creation
-  // tool (Affiliate Top → likely under "Campaign Participation" or a
-  // "Banner/Text Link" page) — a URL #fragment (the old code) is NEVER
-  // sent to the server, so it would have tracked zero commission.
+  // CDJapan affiliate program (Affiliate ID A664570).
+  // Verified 2026-12-11: tracking runs through the click.cgi redirect,
+  // per registered website. Site ID 7747 = "Japan Import Hub".
+  // https://www.cdjapan.co.jp/aff/click.cgi/PytJTGW7Lok/<SITE>/<AFF>/<encoded path>
   cdJapanId: 'A664570',
+  cdJapanSiteId: '7747',
+  cdJapanKey: 'PytJTGW7Lok',
 };
 
 /** Build a Play-Asia link with the affiliate tag attached. */
@@ -37,13 +37,11 @@ export function playAsiaLink(path: string): string {
   return `${base}${sep}affiliate_id=${AFFILIATE.playAsiaTag}`;
 }
 
-/** Build a CDJapan search/category link through the affiliate redirect. */
+/** Build a CDJapan link through the affiliate click redirect (tracked). */
 export function cdJapanLink(path: string): string {
-  const target = path.startsWith('http') ? path : `https://www.cdjapan.co.jp${path}`;
-  const sep = target.includes('?') ? '&' : '?';
-  // TEMP best-guess query param — swap for the exact format from the
-  // CDJapan affiliate dashboard's link generator once confirmed.
-  return `${target}${sep}aff_id=${AFFILIATE.cdJapanId}`;
+  const rel = path.replace(/^https?:\/\/www\.cdjapan\.co\.jp/, '').replace(/^\//, '');
+  const { cdJapanKey, cdJapanSiteId, cdJapanId } = AFFILIATE;
+  return `https://www.cdjapan.co.jp/aff/click.cgi/${cdJapanKey}/${cdJapanSiteId}/${cdJapanId}/${encodeURIComponent(rel)}`;
 }
 
 // ------------------------------------------------------------
@@ -52,14 +50,17 @@ export function cdJapanLink(path: string): string {
 // this block is only for display copy on the /toolkit page.
 // ------------------------------------------------------------
 export const PRODUCT = {
-  name: 'Japan Import Master Toolkit',
-  displayPrice: '$9.99',
-  tagline: 'Everything you need to import from Japan with zero mistakes',
+  name: 'Before You Import From Japan — Checklist',
+  displayPrice: 'US$4.99',
+  // Sold on Gumroad (instant PDF download). Stripe checkout is not configured.
+  buyUrl: 'https://weerapong7.gumroad.com/l/ewkfr',
+  tagline: 'A printable checklist so you know the real cost and the right edition before you order',
   includes: [
-    'Japan Import Master Guide (17-chapter PDF) — shops, shipping, customs, payments',
-    'Pre-Purchase Checklist (printable PDF) — never get burned by bootlegs or region locks',
-    'Import Price & Order Tracker (spreadsheet) — landed-cost calculator built in',
-    'Shop Comparison Cheat Sheet — CDJapan vs Play-Asia vs proxies, when to use which',
-    'Free lifetime updates',
+    '10-point pre-purchase checklist: region, disc region, language, 100 V power, warranty, edition, authenticity, shipping limits, total cost, returns',
+    'Landed-cost worksheet: item + shipping + import charges',
+    'Shipping method chooser: courier, airmail, surface, forwarding service',
+    '16 Japanese words you see on every product page, with meanings',
+    'Bootleg warning signs + order tracking log',
+    'PDF, A4, 7 pages — print it or fill it in on a tablet',
   ],
 };
