@@ -1,5 +1,5 @@
 # PROJECT STATUS — Japan Import Hub
-> Session handoff note · Updated: 2026-07-31 · For any new Claude/Yaya session: read this first.
+> Session handoff note · Updated: 2026-12-15 · For any new Claude/Yaya session: read this first.
 
 ## What this is
 Affiliate content site + digital product. Astro 5 + Vercel (auto-deploy from this repo's `main`).
@@ -9,7 +9,7 @@ Live: **https://japan-import-hub.vercel.app**
 - 18 evergreen articles (10 figures / 5 games / 3 music), incl. 8 franchise pillar guides
   (Dragon Ball, Gunpla, Captain Tsubasa, Slam Dunk, One Piece, Naruto, Saint Seiya, Sailor Moon)
 - Landed Cost Calculator (/calculator) — live FX via frankfurter.app, offline fallback
-- Affiliate LIVE: Play-Asia `affiliate_id=6032549` · CDJapan `aff_id=A664570` (see ⚠️ below)
+- Affiliate LIVE: Play-Asia `affiliate_id=6032549` · CDJapan `A664570`, site 7747 (verified, see item 5)
 - SEO: sitemap, robots.txt, RSS (/rss.xml), JSON-LD (Article/Breadcrumb/WebSite/Org), OG image, 404 page
 - Legal: /privacy, /terms, /disclosure
 - CI/CD: push to main → GitHub Actions → Vercel deploy (secret VERCEL_TOKEN in repo)
@@ -26,9 +26,9 @@ Live: **https://japan-import-hub.vercel.app**
 4. Hostinger domain: buy .com (domain only, no hosting) → add in Vercel Domains → DNS
    (A @ 76.76.21.21, CNAME www cname.vercel-dns.com) → then update `site:` in astro.config.mjs
    + robots.txt sitemap URL in one commit
-5. ⚠️ CDJapan link format UNVERIFIED — `?aff_id=A664570` is a best-guess query param
-   (original `#aff=` fragment was broken; fragments never reach servers). Confirm exact format
-   from CDJapan affiliate dashboard link-creation tool, then update `cdJapanLink()` in src/site.config.ts
+5. ✅ CDJapan tracking VERIFIED (15 Dec 2026): `cdJapanLink()` uses the dashboard's `click.cgi` format,
+   site ID 7747 = Japan Import Hub. Data Report shows 4 clicks under site 7747 on 11 Dec 2026.
+   Article-level product picks (`picks:` frontmatter → `ProductPicks.astro`) added for 2 game guides.
 6. `ANTHROPIC_API_KEY` secret in GitHub → activates daily article engine
 7. Phase 2 income: Stripe keys + Supabase project per LAUNCH-TONIGHT.md (toolkit.zip product file
    was delivered in chat — upload to Supabase Storage private bucket `products`)

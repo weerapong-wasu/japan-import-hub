@@ -4,6 +4,14 @@ description: "Everything a first-time importer needs to know: region locks, lang
 category: games
 pubDate: 2026-07-29
 heroEmoji: "🎮"
+picksCheckedOn: "12 December 2026"
+picks:
+  - title: "Mario Kart World (Japan release, Switch 2)"
+    cdjapan: "BEE-P-AAAAA"
+  - title: "Animal Crossing: New Horizons — Nintendo Switch 2 Edition (Japan release)"
+    cdjapan: "NXS-P-ACBAD"
+  - title: "Donkey Kong Bananza (Japan release, Switch 2)"
+    cdjapan: "BEE-P-AAACA"
 ---
 
 Importing games from Japan sounds intimidating. It isn't. Modern consoles are mostly region-free, the biggest import stores operate fully in English, and worldwide shipping is routine. This guide walks through everything you need for a confident first order.

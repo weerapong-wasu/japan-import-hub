@@ -11,6 +11,12 @@ const articles = defineCollection({
     updatedDate: z.coerce.date().optional(),
     heroEmoji: z.string().default('🎌'),
     draft: z.boolean().default(false),
+    // Product-level picks. Each item must already pass the product gate
+    // (identity + stock checked on the CDJapan page). No prices here.
+    picks: z
+      .array(z.object({ title: z.string(), cdjapan: z.string(), note: z.string().optional() }))
+      .optional(),
+    picksCheckedOn: z.string().optional(),
   }),
 });
 

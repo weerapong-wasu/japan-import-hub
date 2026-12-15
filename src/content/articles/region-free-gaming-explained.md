@@ -4,6 +4,14 @@ description: "A clear breakdown of region locking across every major console gen
 category: games
 pubDate: 2026-07-28
 heroEmoji: "🌏"
+picksCheckedOn: "12 December 2026"
+picks:
+  - title: "The Legend of Zelda: Tears of the Kingdom — Nintendo Switch 2 Edition (Japan release)"
+    cdjapan: "NXS-P-AXN7B"
+  - title: "Xenoblade Chronicles: Definitive Edition — Nintendo Switch 2 Edition (Japan release)"
+    cdjapan: "NXS-P-AUBQB"
+  - title: "Pokémon Legends: Z-A — Nintendo Switch 2 Edition (Japan release)"
+    cdjapan: "NXS-P-ALZLB"
 ---
 
 "Will this Japanese game work on my console?" is the question every importer asks first. The answer depends entirely on which machine you own. Here's the definitive breakdown.
