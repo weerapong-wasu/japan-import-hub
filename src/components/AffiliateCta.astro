@@ -17,7 +17,12 @@ const storeName = store === 'playasia' ? 'Play-Asia' : 'CDJapan';
   <div class="label">Recommended · {storeName}</div>
   <h4>{heading}</h4>
   <p>{text}</p>
+  <p class="aff-disclosure">Affiliate link: if you buy through it, we may earn a commission at no extra cost to you. <a href="/disclosure">How this works</a></p>
   <a class="btn btn-primary" href={href} target="_blank" rel="nofollow sponsored noopener">
     {buttonLabel ?? `Browse on ${storeName} →`}
   </a>
 </div>
+
+<style>
+  .aff-disclosure { font-size: .85em; color: var(--muted, #666); margin: 0 0 .6rem; }
+</style>
