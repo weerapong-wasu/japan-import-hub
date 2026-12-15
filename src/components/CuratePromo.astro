@@ -1,0 +1,17 @@
+---
+interface Props { campaign: string }
+const { campaign } = Astro.props;
+const href = `https://japancurate.com/?utm_source=japanimporthub&utm_medium=referral&utm_campaign=${campaign}`;
+---
+<a class="curate-promo" href={href} target="_blank" rel="noopener">
+  <span class="cp-label">Sister site</span>
+  <strong>Looking for something worth importing?</strong>
+  <span>Japan Curate lists Japan releases and collectibles we have checked, with live prices from the stores. →</span>
+</a>
+<style>
+  .curate-promo { display: flex; flex-direction: column; gap: 4px; margin: 0 0 28px; padding: 18px 22px;
+    border: 1px solid var(--accent2); border-radius: var(--radius); background: #4dc9ff10; color: var(--text); text-decoration: none; }
+  .curate-promo:hover { text-decoration: none; border-color: var(--accent); }
+  .cp-label { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent2); }
+  .curate-promo span:last-child { color: var(--text-dim); font-size: .94rem; }
+</style>

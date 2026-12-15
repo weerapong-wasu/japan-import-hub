@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CuratePromo from '../../components/CuratePromo.astro';
 import ToolGrid from '../../components/ToolGrid.astro';
 ---
 <Base
@@ -52,6 +53,7 @@ import ToolGrid from '../../components/ToolGrid.astro';
 
   <section class="section" style="padding-top: 0;">
     <div class="container">
+      <CuratePromo campaign="direct_or_proxy" />
       <h2>More import tools</h2>
       <p class="sub">Route sorted? Check the cost and the label next.</p>
       <ToolGrid exclude="/tools/direct-or-proxy" />
