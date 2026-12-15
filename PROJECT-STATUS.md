@@ -39,8 +39,8 @@ Live: **https://japan-import-hub.vercel.app**
 - `npm run audit` (scripts/audit-links.mjs) checks the built site: Play-Asia tag, CDJapan site 7747 tracking,
   rel="sponsored", commission disclosure on every page with affiliate links, no broken internal links.
 - `.github/workflows/ci.yml` runs build + audit on every PR and push to main.
-- Deploys come from the Vercel Git integration. `.github/workflows/deploy.yml` fails since 11 Dec
-  (VERCEL_TOKEN invalid after the token was revoked); owner to decide: delete it or add a new token.
+- Deploys come from the Vercel Git integration. The old token-based `.github/workflows/deploy.yml`
+  (failing since 11 Dec after the token was revoked) was removed on 15 Dec 2026 at the owner's request.
 
 ## Strategy lock
 Niche: **Manga Evergreen Franchise × Collector Intent** (nostalgia buyers, 30–50, global).
