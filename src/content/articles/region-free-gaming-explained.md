@@ -1,8 +1,9 @@
 ---
 title: "Region-Free Gaming Explained: What Works, What Doesn't"
-description: "A clear breakdown of region locking across every major console generation — so you know exactly what will run before you import."
+description: "Region locking by console, from retro to Switch 2: what plays, what doesn't, and the one Switch 2 console model that stays Japanese-only."
 category: games
 pubDate: 2026-07-28
+updatedDate: 2026-12-15
 heroEmoji: "🌏"
 picksCheckedOn: "12 December 2026"
 picks:
@@ -33,6 +34,13 @@ Physical region freedom does **not** extend to digital ecosystems:
 - In-game codes bundled with Japanese releases usually redeem only on Japanese accounts.
 
 The workaround is simple: create a free Japanese account alongside your main one. It takes ten minutes and unlocks the whole Japanese digital catalogue.
+
+## Switch 2: the game card is fine, the console model is the trap
+
+Switch 2 game cards are not region-locked, so a Japanese card starts on a console bought anywhere. Two things still decide whether the import works for you:
+
+- **The language list of that exact Japanese edition.** Many Japanese Switch 2 games include English, some do not. Our partner site Japan Curate keeps a [language list of Japanese Switch 2 games](https://japancurate.com/guides/japanese-switch-2-games-language-list), matched by JAN code.
+- **Which console you buy in Japan.** The cheaper Japanese-Language System (Japan only) model keeps Japanese as its only system language and links only to a Japan Nintendo Account. The full answer, with the DLC and Game-Key Card caveats, is in [Do Japanese Switch 2 games work in the US?](https://japancurate.com/guides/can-japanese-nintendo-switch-2-games-be-used-internationally)
 
 ## The locked generations
 
