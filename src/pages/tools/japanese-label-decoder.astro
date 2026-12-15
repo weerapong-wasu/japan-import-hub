@@ -1,0 +1,182 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolGrid from '../../components/ToolGrid.astro';
+
+// [Japanese, reading, English meaning, group]
+const TERMS: [string, string, string, string][] = [
+  ['完全生産限定盤', 'kanzen seisan gentei-ban', 'Fully limited production edition: made once, no reprint planned', 'Editions'],
+  ['初回生産限定盤', 'shokai seisan gentei-ban', 'First production run limited edition', 'Editions'],
+  ['期間生産限定盤', 'kikan seisan gentei-ban', 'Limited-period production edition', 'Editions'],
+  ['初回限定盤', 'shokai gentei-ban', 'First-press limited edition (usually with extras)', 'Editions'],
+  ['通常盤', 'tsūjō-ban', 'Regular edition', 'Editions'],
+  ['限定版', 'gentei-ban', 'Limited edition', 'Editions'],
+  ['特装版', 'tokusō-ban', 'Special edition (deluxe packaging)', 'Editions'],
+  ['豪華版', 'gōka-ban', 'Deluxe edition', 'Editions'],
+  ['数量限定', 'sūryō gentei', 'Limited quantity', 'Editions'],
+  ['期間限定', 'kikan gentei', 'Available for a limited time', 'Editions'],
+  ['輸入盤', 'yunyū-ban', 'Imported (non-Japanese) pressing', 'Editions'],
+  ['国内盤', 'kokunai-ban', 'Japanese domestic edition', 'Editions'],
+  ['枚組', '-mai gumi', '-disc set (e.g. 2枚組 = 2-disc set)', 'Editions'],
+  ['帯', 'obi', 'Obi: the paper strip around Japanese CDs and records', 'Editions'],
+  ['予約特典', 'yoyaku tokuten', 'Pre-order bonus', 'Bonuses'],
+  ['早期購入特典', 'sōki kōnyū tokuten', 'Early-purchase bonus', 'Bonuses'],
+  ['店舗特典', 'tenpo tokuten', 'Store-specific bonus (differs by shop)', 'Bonuses'],
+  ['封入特典', 'fūnyū tokuten', 'Bonus packed inside the product', 'Bonuses'],
+  ['外付け特典', 'sotozuke tokuten', 'Bonus packed separately from the product', 'Bonuses'],
+  ['特典', 'tokuten', 'Bonus item', 'Bonuses'],
+  ['予約受付中', 'yoyaku uketsuke-chū', 'Pre-orders open', 'Availability'],
+  ['予約', 'yoyaku', 'Pre-order', 'Availability'],
+  ['発売予定', 'hatsubai yotei', 'Scheduled release', 'Availability'],
+  ['発売日', 'hatsubai-bi', 'Release date', 'Availability'],
+  ['延期', 'enki', 'Delayed', 'Availability'],
+  ['再販', 'saihan', 'Re-release / restock', 'Availability'],
+  ['再生産', 'saiseisan', 'Production re-run', 'Availability'],
+  ['受注生産', 'juchū seisan', 'Made to order (order by a deadline, ships later)', 'Availability'],
+  ['在庫あり', 'zaiko ari', 'In stock', 'Availability'],
+  ['在庫切れ', 'zaiko gire', 'Out of stock', 'Availability'],
+  ['品切れ', 'shinagire', 'Sold out', 'Availability'],
+  ['販売終了', 'hanbai shūryō', 'No longer sold', 'Availability'],
+  ['新品', 'shinpin', 'New', 'Condition'],
+  ['中古', 'chūko', 'Used / pre-owned', 'Condition'],
+  ['未開封', 'mikaifū', 'Unopened, still sealed', 'Condition'],
+  ['開封済み', 'kaifū-zumi', 'Opened', 'Condition'],
+  ['美品', 'bihin', 'Used, excellent condition', 'Condition'],
+  ['箱なし', 'hako nashi', 'No box', 'Condition'],
+  ['欠品', 'keppin', 'Missing parts', 'Condition'],
+  ['付属品', 'fuzokuhin', 'Included accessories', 'Condition'],
+  ['日本語のみ', 'nihongo nomi', 'Japanese only', 'Language & format'],
+  ['多言語対応', 'tagengo taiō', 'Multi-language', 'Language & format'],
+  ['日本語', 'nihongo', 'Japanese', 'Language & format'],
+  ['英語', 'eigo', 'English', 'Language & format'],
+  ['字幕', 'jimaku', 'Subtitles', 'Language & format'],
+  ['吹替', 'fukikae', 'Dubbed audio', 'Language & format'],
+  ['対応機種', 'taiō kishu', 'Compatible hardware', 'Language & format'],
+  ['非対応', 'hi-taiō', 'Not supported / not compatible', 'Language & format'],
+  ['対応', 'taiō', 'Supported / compatible', 'Language & format'],
+  ['パッケージ版', 'pakkēji-ban', 'Physical (boxed) version', 'Language & format'],
+  ['ダウンロードコード', 'daunrōdo kōdo', 'Download code (no disc or card)', 'Language & format'],
+  ['ダウンロード版', 'daunrōdo-ban', 'Download version', 'Language & format'],
+  ['税込', 'zeikomi', 'Price including Japanese tax', 'Price & shipping'],
+  ['税抜', 'zeinuki', 'Price before Japanese tax', 'Price & shipping'],
+  ['送料無料', 'sōryō muryō', 'Free shipping (usually inside Japan only)', 'Price & shipping'],
+  ['送料', 'sōryō', 'Shipping fee', 'Price & shipping'],
+  ['国内発送のみ', 'kokunai hassō nomi', 'Ships within Japan only (you will need a proxy)', 'Price & shipping'],
+  ['海外発送', 'kaigai hassō', 'International shipping', 'Price & shipping'],
+];
+const groups = [...new Set(TERMS.map((t) => t[3]))];
+---
+<Base
+  title="Japanese Label Decoder: 初回限定盤, 特典, 中古 and more"
+  description="Paste a Japanese store listing and instantly see what the edition, bonus, condition, language and shipping terms mean in English."
+>
+  <section class="hero" style="padding: 56px 0 32px;">
+    <div class="container">
+      <h1>Japanese label <em>decoder</em></h1>
+      <p class="lead">Paste the Japanese text from a store page. Every term we know is highlighted and explained, so you can tell a first-press edition from a regular one before you pay.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container" style="max-width: 760px;">
+      <div class="card" style="padding: 28px;">
+        <label class="dec-label" for="dec-in">Paste Japanese text</label>
+        <textarea id="dec-in" data-dec-in rows="5" placeholder="例: 【初回限定盤】Blu-ray付 予約特典あり 日本語のみ 国内発送のみ"></textarea>
+        <div data-dec-out class="dec-out" hidden aria-live="polite">
+          <p class="dec-marked" data-dec-marked></p>
+          <ul class="dec-list" data-dec-list></ul>
+        </div>
+        <p class="fine" data-dec-none hidden>No known terms found. Try pasting the product title or the spec table.</p>
+      </div>
+
+      <h2 style="margin-top: 40px;">Full glossary</h2>
+      {groups.map((g) => (
+        <>
+          <h3 class="dec-group">{g}</h3>
+          <table class="dec-table">
+            <tbody>
+              {TERMS.filter((t) => t[3] === g).map(([jp, rd, en]) => (
+                <tr><td lang="ja" class="jp">{jp}</td><td class="rd">{rd}</td><td>{en}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <h2>More import tools</h2>
+      <p class="sub">Know the label? Now check the cost and whether it works at home.</p>
+      <ToolGrid exclude="/tools/japanese-label-decoder" />
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ TERMS }}>
+  // Longest terms first so 初回限定盤 wins over 限定.
+  const terms = [...TERMS].sort((a, b) => b[0].length - a[0].length);
+  const input = document.querySelector('[data-dec-in]');
+  const out = document.querySelector('[data-dec-out]');
+  const marked = document.querySelector('[data-dec-marked]');
+  const list = document.querySelector('[data-dec-list]');
+  const none = document.querySelector('[data-dec-none]');
+
+  function decode() {
+    const text = input.value;
+    marked.textContent = '';
+    list.textContent = '';
+    if (!text.trim()) { out.hidden = true; none.hidden = true; return; }
+    const found = new Map();
+    let i = 0;
+    let plain = '';
+    const flush = () => { if (plain) { marked.append(document.createTextNode(plain)); plain = ''; } };
+    while (i < text.length) {
+      const hit = terms.find((t) => text.startsWith(t[0], i));
+      if (hit) {
+        flush();
+        const m = document.createElement('mark');
+        m.textContent = hit[0];
+        m.title = hit[2];
+        marked.append(m);
+        found.set(hit[0], hit);
+        i += hit[0].length;
+      } else {
+        plain += text[i];
+        i += 1;
+      }
+    }
+    flush();
+    for (const [jp, rd, en] of found.values()) {
+      const li = document.createElement('li');
+      const b = document.createElement('strong');
+      b.lang = 'ja';
+      b.textContent = jp;
+      li.append(b, document.createTextNode(` (${rd}): ${en}`));
+      list.append(li);
+    }
+    out.hidden = found.size === 0;
+    none.hidden = found.size !== 0;
+  }
+  input.addEventListener('input', decode);
+</script>
+
+<style>
+  .dec-label { display: block; font-weight: 600; font-size: .92rem; color: var(--text-dim); margin-bottom: 6px; }
+  textarea {
+    width: 100%; box-sizing: border-box; background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 1rem; resize: vertical;
+  }
+  textarea:focus { outline: none; border-color: var(--accent2); }
+  .dec-out { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+  .dec-marked { line-height: 1.9; margin: 0 0 12px; }
+  .dec-marked :global(mark) { background: var(--accent-soft); color: var(--text); border-bottom: 2px solid var(--accent); padding: 0 2px; border-radius: 3px; }
+  .dec-list { margin: 0; padding-left: 1.1rem; color: var(--text); }
+  .dec-list :global(li) { margin: .3rem 0; }
+  .dec-group { margin: 26px 0 8px; font-size: 1.05rem; }
+  .dec-table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+  .dec-table td { border-bottom: 1px solid var(--border); padding: 8px 6px; vertical-align: top; }
+  .dec-table .jp { font-weight: 700; white-space: nowrap; }
+  .dec-table .rd { color: var(--text-dim); font-style: italic; white-space: nowrap; }
+  @media (max-width: 600px) { .dec-table .rd { display: none; } }
+</style>

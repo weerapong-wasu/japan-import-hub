@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import ToolGrid from '../components/ToolGrid.astro';
 import { getCollection } from 'astro:content';
 
 const articles = (await getCollection('articles', ({ data }) => !data.draft))
@@ -10,14 +11,21 @@ const latest = articles.slice(0, 6);
 <Base>
   <section class="hero">
     <div class="container">
-      <h1>Import Japanese games &amp; music.<br /><em>Anyone can do it.</em></h1>
+      <h1>Import from Japan.<br /><em>No surprises.</em></h1>
       <p class="lead">
-        Region-free gaming, limited edition J-pop CDs, vinyl, anime figures and collector
-        merchandise — clear English guides for buying directly from Japan, no Japanese needed.
+        Know the real cost, check it works where you live, read the Japanese label and pick the
+        right way to ship. Free tools and plain-English guides for games, music, figures and more.
       </p>
-      <a class="btn btn-primary" href="/games">Start with Import Games</a>
-      <a class="btn btn-ghost" href="/figures">Figures &amp; Merch</a>
-      <a class="btn btn-ghost" href="/music">J-Pop &amp; Music</a>
+      <a class="btn btn-primary" href="/calculator">Calculate my real cost</a>
+      <a class="btn btn-ghost" href="/tools">See all tools</a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 8px;">
+    <div class="container">
+      <h2>Import tools</h2>
+      <p class="sub">Four questions to answer before you order anything from Japan.</p>
+      <ToolGrid />
     </div>
   </section>
 
