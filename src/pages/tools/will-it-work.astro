@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CuratePromo from '../../components/CuratePromo.astro';
 import ToolGrid from '../../components/ToolGrid.astro';
 ---
 <Base
@@ -63,6 +64,7 @@ import ToolGrid from '../../components/ToolGrid.astro';
           <div class="wiw-verdict" data-wiw-verdict></div>
           <p data-wiw-why></p>
           <p class="wiw-check"><strong>Check on the listing:</strong> <span data-wiw-check></span></p>
+          <p data-wiw-more-wrap hidden><a data-wiw-more target="_blank" rel="noopener"></a></p>
         </div>
       </div>
       <p class="fine" style="margin-top: 14px;">
@@ -74,6 +76,7 @@ import ToolGrid from '../../components/ToolGrid.astro';
 
   <section class="section" style="padding-top: 0;">
     <div class="container">
+      <CuratePromo campaign="will_it_work" />
       <h2>More import tools</h2>
       <p class="sub">Each one answers a different "should I order this?" question.</p>
       <ToolGrid exclude="/tools/will-it-work" />
@@ -100,7 +103,7 @@ import ToolGrid from '../../components/ToolGrid.astro';
 
 <script>
   type Verdict = 'ok' | 'warn' | 'no';
-  type Answer = { v: Verdict; title: string; why: string; check: string };
+  type Answer = { v: Verdict; title: string; why: string; check: string; more?: { text: string; href: string } };
 
   // Blu-ray regions: Japan is region A.
   const BD: Record<string, 'A' | 'B' | 'C' | '?'> = { na: 'A', latam: 'A', sea: 'A', ea: 'A', eu: 'B', anz: 'B', other: '?' };
@@ -112,7 +115,8 @@ import ToolGrid from '../../components/ToolGrid.astro';
       case 'sw2game':
         return { v: 'ok', title: 'Yes, it should work.',
           why: 'Switch 2 game cards from Japan play on a Switch 2 from any country. The thing that changes is the language inside the game.',
-          check: 'the "Languages" line. Some Japan releases include English, many are Japanese only. DLC and eShop purchases follow your Nintendo Account region.' };
+          check: 'the "Languages" line. Some Japan releases include English, many are Japanese only. DLC and eShop purchases follow your Nintendo Account region.',
+          more: { text: 'See which Japanese Switch 2 games include English (Japan Curate)', href: 'https://japancurate.com/guides/japanese-switch-2-games-language-list?utm_source=japanimporthub&utm_medium=referral&utm_campaign=will_it_work' } };
       case 'sw1game':
         return { v: 'ok', title: 'Yes, it should work.',
           why: 'Original Switch game cards are region-free, and they also run on Switch 2 (check the game is Switch 2 compatible).',
@@ -132,7 +136,8 @@ import ToolGrid from '../../components/ToolGrid.astro';
       case 'sw2jp':
         return { v: 'no', title: 'Not a good buy outside Japan.',
           why: 'Nintendo designed the "Japanese-Language System (Japan only)" for use in Japan: the system language is Japanese only, and it links only to Nintendo Accounts set to Japan. Nintendo also says it cannot guarantee game cards bought outside Japan will work on it.',
-          check: 'the model name. If you live outside Japan, choose the Multi-language model instead.' };
+          check: 'the model name. If you live outside Japan, choose the Multi-language model instead.',
+          more: { text: 'Can you use a Japanese Switch 2 in the US? (Japan Curate)', href: 'https://japancurate.com/guides/can-you-use-a-japanese-switch-2-in-the-us?utm_source=japanimporthub&utm_medium=referral&utm_campaign=will_it_work' } };
       case 'sw2multi':
         return { v: 'ok', title: 'Yes, it works like a global Switch 2.',
           why: 'The Multi-language model is the same system sold in other countries, so you can change the language and use your own Nintendo Account.',
@@ -192,6 +197,10 @@ import ToolGrid from '../../components/ToolGrid.astro';
     v.textContent = a.title;
     box!.querySelector<HTMLElement>('[data-wiw-why]')!.textContent = a.why;
     box!.querySelector<HTMLElement>('[data-wiw-check]')!.textContent = a.check;
+    const wrap = box!.querySelector<HTMLElement>('[data-wiw-more-wrap]')!;
+    const more = box!.querySelector<HTMLAnchorElement>('[data-wiw-more]')!;
+    if (a.more) { more.textContent = a.more.text + ' →'; more.href = a.more.href; wrap.hidden = false; }
+    else { wrap.hidden = true; }
     box!.hidden = false;
   });
 </script>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import AffiliateCta from '../components/AffiliateCta.astro';
+import CuratePromo from '../components/CuratePromo.astro';
 import ToolGrid from '../components/ToolGrid.astro';
 ---
 <Base
@@ -83,6 +84,7 @@ import ToolGrid from '../components/ToolGrid.astro';
   </section>
   <section class="section" style="padding-top: 0;">
     <div class="container">
+      <CuratePromo campaign="calculator" />
       <h2>More import tools</h2>
       <p class="sub">Cost sorted? Check it works at home and decode the listing.</p>
       <ToolGrid exclude="/calculator" />

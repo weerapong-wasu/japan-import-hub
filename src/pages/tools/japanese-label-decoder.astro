@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CuratePromo from '../../components/CuratePromo.astro';
 import ToolGrid from '../../components/ToolGrid.astro';
 
 // [Japanese, reading, English meaning, group]
@@ -106,6 +107,7 @@ const groups = [...new Set(TERMS.map((t) => t[3]))];
 
   <section class="section" style="padding-top: 0;">
     <div class="container">
+      <CuratePromo campaign="label_decoder" />
       <h2>More import tools</h2>
       <p class="sub">Know the label? Now check the cost and whether it works at home.</p>
       <ToolGrid exclude="/tools/japanese-label-decoder" />
