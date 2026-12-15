@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://japan-import-hub.vercel.app/sitemap-index.xml
+Sitemap: https://hub.japancurate.com/sitemap-index.xml

@@ -6,7 +6,7 @@ import vercel from '@astrojs/vercel';
 // from this. Swap to a custom domain later (e.g. https://japanimporthub.com)
 // the moment one is connected in Vercel; nothing else needs to change.
 export default defineConfig({
-  site: 'https://japan-import-hub.vercel.app',
+  site: 'https://hub.japancurate.com',
   // Static by default — every content page stays pre-rendered (fast + SEO).
   // Only routes that opt out with `export const prerender = false`
   // (our /api/* endpoints and the download page) run on the server.
