@@ -1,0 +1,197 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolGrid from '../../components/ToolGrid.astro';
+---
+<Base
+  title="Will It Work? Japan Import Compatibility Checker"
+  description="Check if a game, Blu-ray, DVD or gadget bought in Japan will work where you live: Switch 2, Switch, PS5, 3DS, disc regions, 100V power and plugs."
+>
+  <section class="hero" style="padding: 56px 0 32px;">
+    <div class="container">
+      <h1>Will it <em>work</em> at home?</h1>
+      <p class="lead">Pick what you want to buy from Japan and where you live. You get a plain answer and the one thing to check on the listing.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container" style="max-width: 720px;">
+      <div class="card" style="padding: 28px;">
+        <form data-wiw class="wiw-form">
+          <label class="wiw-label">
+            What are you buying?
+            <select name="item" required>
+              <option value="">Choose one…</option>
+              <optgroup label="Games">
+                <option value="sw2game">Nintendo Switch 2 game (game card)</option>
+                <option value="sw1game">Nintendo Switch game (game card)</option>
+                <option value="ps5game">PS5 or PS4 game (disc)</option>
+                <option value="xboxgame">Xbox Series X|S game (disc)</option>
+                <option value="ds3game">Nintendo 3DS / 2DS game</option>
+              </optgroup>
+              <optgroup label="Consoles">
+                <option value="sw2jp">Switch 2 console: "Japanese-Language System (Japan only)"</option>
+                <option value="sw2multi">Switch 2 console: Multi-language model</option>
+              </optgroup>
+              <optgroup label="Discs and music">
+                <option value="bluray">Blu-ray (movie, anime, concert)</option>
+                <option value="dvd">DVD</option>
+                <option value="cd">Music CD or vinyl</option>
+              </optgroup>
+              <optgroup label="Other">
+                <option value="electric">Anything you plug into the wall</option>
+                <option value="noplug">Figure, book, manga, goods (no power, no disc)</option>
+              </optgroup>
+            </select>
+          </label>
+          <label class="wiw-label">
+            Where will you use it?
+            <select name="region" required>
+              <option value="">Choose one…</option>
+              <option value="na">USA or Canada</option>
+              <option value="latam">Mexico, Central or South America</option>
+              <option value="eu">Europe or UK</option>
+              <option value="sea">Southeast Asia (Thailand, Singapore, Philippines…)</option>
+              <option value="ea">Hong Kong, Taiwan or South Korea</option>
+              <option value="anz">Australia or New Zealand</option>
+              <option value="other">Somewhere else</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-primary" style="border:0;cursor:pointer;">Check it</button>
+        </form>
+
+        <div data-wiw-result class="wiw-result" hidden aria-live="polite">
+          <div class="wiw-verdict" data-wiw-verdict></div>
+          <p data-wiw-why></p>
+          <p class="wiw-check"><strong>Check on the listing:</strong> <span data-wiw-check></span></p>
+        </div>
+      </div>
+      <p class="fine" style="margin-top: 14px;">
+        General rules, checked against Nintendo, CDJapan and other sources in December 2026.
+        Individual products can be exceptions, so always read the store listing before you order.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <h2>More import tools</h2>
+      <p class="sub">Each one answers a different "should I order this?" question.</p>
+      <ToolGrid exclude="/tools/will-it-work" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wiw-form { display: flex; flex-direction: column; gap: 14px; }
+  .wiw-label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.92rem; color: var(--text-dim); }
+  .wiw-label select {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px; font-size: 1rem; font-weight: 500;
+  }
+  .wiw-label select:focus { outline: none; border-color: var(--accent2); }
+  .wiw-result { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--border); }
+  .wiw-verdict { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+  .wiw-verdict.ok { color: #4ddc8c; }
+  .wiw-verdict.warn { color: #ffc94d; }
+  .wiw-verdict.no { color: var(--accent); }
+  .wiw-result p { color: var(--text); margin: 0 0 10px; }
+  .wiw-check { color: var(--text-dim) !important; }
+</style>
+
+<script>
+  type Verdict = 'ok' | 'warn' | 'no';
+  type Answer = { v: Verdict; title: string; why: string; check: string };
+
+  // Blu-ray regions: Japan is region A.
+  const BD: Record<string, 'A' | 'B' | 'C' | '?'> = { na: 'A', latam: 'A', sea: 'A', ea: 'A', eu: 'B', anz: 'B', other: '?' };
+  // DVD regions: Japan is region 2.
+  const DVD: Record<string, string> = { na: '1', latam: '4', sea: '3', ea: '3', eu: '2', anz: '4', other: '?' };
+
+  function answer(item: string, region: string): Answer {
+    switch (item) {
+      case 'sw2game':
+        return { v: 'ok', title: 'Yes, it should work.',
+          why: 'Switch 2 game cards from Japan play on a Switch 2 from any country. The thing that changes is the language inside the game.',
+          check: 'the "Languages" line. Some Japan releases include English, many are Japanese only. DLC and eShop purchases follow your Nintendo Account region.' };
+      case 'sw1game':
+        return { v: 'ok', title: 'Yes, it should work.',
+          why: 'Original Switch game cards are region-free, and they also run on Switch 2 (check the game is Switch 2 compatible).',
+          check: 'the in-game languages. Japanese-only releases are common.' };
+      case 'ps5game':
+        return { v: 'ok', title: 'Yes, the disc should work.',
+          why: 'PS5 game discs (and PS4 discs on PS4/PS5) are not region-locked. Watch out for boxes that hold a download code instead of a disc: those codes can be locked to the PSN account region.',
+          check: 'whether the box has a real disc or only a code, the languages, and that any DLC you plan to buy matches the game\'s region.' };
+      case 'xboxgame':
+        return { v: 'warn', title: 'Usually yes, but check.',
+          why: 'Xbox Series X|S games are generally region-free, but a few titles have been exceptions.',
+          check: 'the listing for "region free" or "plays on all regions" and the languages.' };
+      case 'ds3game':
+        return { v: 'no', title: 'Only on a Japanese 3DS.',
+          why: 'Nintendo 3DS and 2DS systems are region-locked: a Japanese 3DS game will not start on a US, EU or other 3DS.',
+          check: 'that you own (or are also buying) a Japanese 3DS/2DS system.' };
+      case 'sw2jp':
+        return { v: 'no', title: 'Not a good buy outside Japan.',
+          why: 'Nintendo designed the "Japanese-Language System (Japan only)" for use in Japan: the system language is Japanese only, and it links only to Nintendo Accounts set to Japan. Nintendo also says it cannot guarantee game cards bought outside Japan will work on it.',
+          check: 'the model name. If you live outside Japan, choose the Multi-language model instead.' };
+      case 'sw2multi':
+        return { v: 'ok', title: 'Yes, it works like a global Switch 2.',
+          why: 'The Multi-language model is the same system sold in other countries, so you can change the language and use your own Nintendo Account.',
+          check: 'the warranty. Nintendo warranty service for a console bought in Japan may not be available where you live. Also check you get the right plug (Japan uses Type A).' };
+      case 'bluray': {
+        const r = BD[region];
+        if (r === 'A') return { v: 'ok', title: 'Yes, region matches.',
+          why: 'Japanese Blu-rays are region A, the same region as your Blu-ray players.',
+          check: 'that it is a normal Blu-ray (not Ultra HD Blu-ray, which needs a UHD player) and the subtitle languages. Many Japanese anime Blu-rays have no English subtitles.' };
+        if (r === 'B') return { v: 'no', title: 'Not on a standard player where you live.',
+          why: 'Japanese Blu-rays are region A, while players sold in your area are region B. It will play only on a region-free or region A player, or if the disc itself is marked region free / ALL.',
+          check: 'the region code on the listing ("Region A" or "ALL"), and the subtitle languages.' };
+        return { v: 'warn', title: 'Depends on your player.',
+          why: 'Japanese Blu-rays are region A. If your player is region A or region-free, it will play.',
+          check: 'your player\'s region and the disc\'s region code on the listing.' };
+      }
+      case 'dvd': {
+        const r = DVD[region];
+        if (r === '2') return { v: 'ok', title: 'Region matches, check the video format.',
+          why: 'Japanese DVDs are region 2, the same as Europe. But Japanese DVDs are NTSC, and some older European TVs and players only handle PAL.',
+          check: 'that your DVD player and TV accept NTSC (most modern ones do), and the subtitle languages.' };
+        if (r === '?') return { v: 'warn', title: 'Depends on your player.',
+          why: 'Japanese DVDs are region 2 and NTSC. They play on region 2 or region-free players that accept NTSC.',
+          check: 'your player\'s region and the disc\'s region code.' };
+        return { v: 'no', title: 'Not on a standard player where you live.',
+          why: `Japanese DVDs are region 2. Players sold in your area are region ${r}, so you need a region-free player (or a computer that allows it).`,
+          check: 'the region code on the listing (some discs are marked ALL / region free) and subtitle languages.' };
+      }
+      case 'cd':
+        return { v: 'ok', title: 'Yes, it works everywhere.',
+          why: 'Music CDs and vinyl records have no region codes.',
+          check: 'what is in the box. First-press editions often add a Blu-ray or DVD, and those discs follow the disc region rules.' };
+      case 'electric': {
+        if (region === 'na') return { v: 'warn', title: 'Usually fine, but read the label.',
+          why: 'Japan uses 100V and the same Type A plug as the USA and Canada (120V). Many devices are labelled 100–240V and work anywhere; devices labelled only "100V" may run hot or misbehave on 120V.',
+          check: 'the power label: "100–240V" is fine; "100V only" needs a step-down transformer for safe long-term use.' };
+        return { v: 'warn', title: 'Only with the right label or a transformer.',
+          why: 'Japan uses 100V and Type A plugs. Where you live, power is usually 220–240V. A device labelled only "100V" can be destroyed if plugged in directly.',
+          check: 'the power label. "100–240V" needs only a plug adapter; "100V" needs a step-down transformer plus an adapter. Japan also uses 50Hz in the east and 60Hz in the west, which can affect clocks and motors.' };
+      }
+      case 'noplug':
+        return { v: 'ok', title: 'Nothing to check for compatibility.',
+          why: 'Figures, books and goods have no region or power limits. The only questions are language, authenticity and shipping cost.',
+          check: 'that the seller is an authorised store (bootlegs are common for popular figures) and use the Landed Cost Calculator for the real total.' };
+    }
+    return { v: 'warn', title: 'Pick an item and a region.', why: '', check: '' };
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-wiw]');
+  const box = document.querySelector<HTMLElement>('[data-wiw-result]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const a = answer(String(d.get('item')), String(d.get('region')));
+    const v = box!.querySelector<HTMLElement>('[data-wiw-verdict]')!;
+    v.className = `wiw-verdict ${a.v}`;
+    v.textContent = a.title;
+    box!.querySelector<HTMLElement>('[data-wiw-why]')!.textContent = a.why;
+    box!.querySelector<HTMLElement>('[data-wiw-check]')!.textContent = a.check;
+    box!.hidden = false;
+  });
+</script>

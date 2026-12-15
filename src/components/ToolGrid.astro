@@ -1,0 +1,23 @@
+---
+import { TOOLS } from '../data/tools';
+interface Props { exclude?: string }
+const { exclude } = Astro.props;
+const list = TOOLS.filter((t) => t.href !== exclude);
+---
+<div class="grid tool-grid">
+  {list.map((t) => (
+    <a class="card tool-card" href={t.href}>
+      <span class="emoji" aria-hidden="true">{t.emoji}</span>
+      <h3>{t.name}</h3>
+      <p>{t.blurb}</p>
+      <span class="tool-go">Open tool →</span>
+    </a>
+  ))}
+</div>
+<style>
+  .tool-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .tool-card { text-decoration: none; }
+  .tool-card:hover { text-decoration: none; }
+  .tool-card h3 { color: var(--text); }
+  .tool-go { margin-top: auto; color: var(--accent2); font-weight: 600; font-size: .92rem; }
+</style>

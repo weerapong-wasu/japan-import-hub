@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolGrid from '../../components/ToolGrid.astro';
+---
+<Base
+  title="Direct or Proxy? How to Buy From a Japanese Store"
+  description="Answer three questions to know whether you can order direct from a Japanese store or need a proxy or package-forwarding service."
+>
+  <section class="hero" style="padding: 56px 0 32px;">
+    <div class="container">
+      <h1>Order direct, or use a <em>proxy</em>?</h1>
+      <p class="lead">A proxy service buys and ships for you, for a fee. You only need one when the seller will not ship abroad. Three questions tell you which way to go.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container" style="max-width: 720px;">
+      <div class="card" style="padding: 28px;">
+        <form data-dp class="dp-form">
+          <fieldset>
+            <legend>1. Where is the item sold?</legend>
+            <label><input type="radio" name="where" value="export" required /> A store with an English site that ships abroad (for example CDJapan or Play-Asia)</label>
+            <label><input type="radio" name="where" value="domestic" /> A Japanese store whose page says 国内発送のみ / ships within Japan only</label>
+            <label><input type="radio" name="where" value="c2c" /> An auction or flea-market app (Yahoo! Auctions, Mercari) or a marketplace seller</label>
+            <label><input type="radio" name="where" value="event" /> An event, lottery or in-store-only item</label>
+          </fieldset>
+          <fieldset>
+            <legend>2. Are you buying from more than one shop?</legend>
+            <label><input type="radio" name="multi" value="no" required /> No, one shop</label>
+            <label><input type="radio" name="multi" value="yes" /> Yes, several shops</label>
+          </fieldset>
+          <fieldset>
+            <legend>3. Can you read Japanese well enough to message a seller?</legend>
+            <label><input type="radio" name="jp" value="no" required /> No</label>
+            <label><input type="radio" name="jp" value="yes" /> Yes</label>
+          </fieldset>
+          <button type="submit" class="btn btn-primary" style="border:0;cursor:pointer;">Show my route</button>
+        </form>
+
+        <div data-dp-result class="dp-result" hidden aria-live="polite">
+          <div class="dp-verdict" data-dp-verdict></div>
+          <ul data-dp-steps></ul>
+        </div>
+      </div>
+      <p class="fine" style="margin-top: 14px;">
+        Proxy and forwarding services charge their own fees on top of the item and shipping.
+        Compare the total with the <a href="/calculator">Landed Cost Calculator</a> before you commit.
+        Read more in <a href="/guides/proxy-shopping-services-explained">Proxy Shopping Services Explained</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <h2>More import tools</h2>
+      <p class="sub">Route sorted? Check the cost and the label next.</p>
+      <ToolGrid exclude="/tools/direct-or-proxy" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dp-form { display: flex; flex-direction: column; gap: 18px; }
+  fieldset { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 0; }
+  legend { font-weight: 700; padding: 0 6px; }
+  fieldset label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; color: var(--text); cursor: pointer; }
+  fieldset input { margin-top: 4px; accent-color: var(--accent); }
+  .dp-result { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--border); }
+  .dp-verdict { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; color: var(--accent2); }
+  .dp-result ul { margin: 0; padding-left: 1.1rem; color: var(--text); }
+  .dp-result li { margin: .35rem 0; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-dp]');
+  const box = document.querySelector<HTMLElement>('[data-dp-result]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const where = String(d.get('where'));
+    const multi = d.get('multi') === 'yes';
+    const jp = d.get('jp') === 'yes';
+    let verdict = '';
+    const steps: string[] = [];
+    if (where === 'export') {
+      verdict = 'Order direct.';
+      steps.push('The store ships abroad, so a proxy only adds fees.');
+      steps.push('Check the item works where you live with the Will It Work? checker.');
+      if (multi) steps.push('Buying from several shops: each ships separately. If shipping adds up, a package-forwarding service can combine parcels into one box.');
+    } else if (where === 'domestic') {
+      verdict = jp ? 'Use a forwarding address or a proxy.' : 'Use a proxy service.';
+      steps.push('The store will not ship abroad. A proxy buys it for you, or a forwarding service gives you a Japanese address to ship to.');
+      if (jp) steps.push('You read Japanese, so a forwarding address (you order yourself) is usually cheaper than a full proxy.');
+      else steps.push('A full proxy places the order for you in Japanese.');
+      if (multi) steps.push('Several shops: ask the service to consolidate everything into one parcel to save shipping.');
+    } else if (where === 'c2c') {
+      verdict = 'Use a proxy service.';
+      steps.push('Auction and flea-market sellers almost never ship abroad and often need a Japanese payment method.');
+      steps.push('Read the item condition carefully: decode terms like 中古 (used) and 欠品 (missing parts) with the Label Decoder.');
+      if (multi) steps.push('Several sellers: consolidation into one parcel saves a lot on shipping.');
+    } else {
+      verdict = 'Possible only with a specialist proxy, and not guaranteed.';
+      steps.push('Lottery, event and in-store-only items need someone physically in Japan. Some proxy services offer this for an extra fee.');
+      steps.push('Wait for a re-release (再販) or a store with export shipping if you can.');
+    }
+    steps.push('Before paying, add every fee in the Landed Cost Calculator.');
+    box!.querySelector('[data-dp-verdict]')!.textContent = verdict;
+    const ul = box!.querySelector('[data-dp-steps]')!;
+    ul.textContent = '';
+    for (const s of steps) { const li = document.createElement('li'); li.textContent = s; ul.append(li); }
+    box!.hidden = false;
+  });
+</script>

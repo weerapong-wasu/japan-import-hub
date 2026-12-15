@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import AffiliateCta from '../components/AffiliateCta.astro';
+import ToolGrid from '../components/ToolGrid.astro';
 ---
 <Base
   title="Japan Import Landed Cost Calculator"
@@ -78,6 +79,13 @@ import AffiliateCta from '../components/AffiliateCta.astro';
         path="/"
         buttonLabel="Browse CDJapan →"
       />
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <h2>More import tools</h2>
+      <p class="sub">Cost sorted? Check it works at home and decode the listing.</p>
+      <ToolGrid exclude="/calculator" />
     </div>
   </section>
 </Base>
