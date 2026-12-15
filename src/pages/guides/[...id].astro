@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ProductPicks from '../../components/ProductPicks.astro';
 import AffiliateCta from '../../components/AffiliateCta.astro';
 import { getCollection, render } from 'astro:content';
 
@@ -65,6 +66,10 @@ const articleSchema = JSON.stringify({
     <article class="prose">
       <Content />
     </article>
+
+    {article.data.picks && article.data.picks.length > 0 && (
+      <ProductPicks picks={article.data.picks} checkedOn={article.data.picksCheckedOn} />
+    )}
 
     {category === 'games' && (
       <AffiliateCta

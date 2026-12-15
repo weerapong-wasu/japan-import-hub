@@ -1,0 +1,28 @@
+---
+import { cdJapanLink } from '../site.config';
+
+interface Pick { title: string; cdjapan: string; note?: string }
+interface Props { picks: Pick[]; checkedOn?: string }
+const { picks, checkedOn } = Astro.props;
+---
+<section class="aff-box picks">
+  <div class="label">Japan releases we checked · CDJapan</div>
+  <h4>Start with one of these</h4>
+  <ul>
+    {picks.map((p) => (
+      <li>
+        <a href={cdJapanLink(`product/${p.cdjapan}`)} target="_blank" rel="nofollow sponsored noopener">{p.title}</a>
+        {p.note && <span class="note"> · {p.note}</span>}
+      </li>
+    ))}
+  </ul>
+  <p class="small">
+    {checkedOn ? `In stock when we checked on ${checkedOn}. ` : ''}Prices, language support and stock change, so confirm them on the CDJapan page before you order.
+  </p>
+</section>
+<style>
+  .picks ul { margin: .5rem 0 .75rem; padding-left: 1.1rem; }
+  .picks li { margin: .3rem 0; }
+  .picks .note { color: var(--muted, #666); font-size: .92em; }
+  .picks .small { font-size: .85em; color: var(--muted, #666); margin: 0; }
+</style>
