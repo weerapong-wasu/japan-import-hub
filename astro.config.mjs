@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
+import rehypeAffiliateLinks from './src/lib/rehype-affiliate-links.mjs';
 
 // Live production URL — canonical tags, OG tags and sitemap.xml all read
 // from this. Swap to a custom domain later (e.g. https://japanimporthub.com)
@@ -13,6 +14,7 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
   integrations: [sitemap({ filter: (page) => !page.includes('/api/') })],
+  markdown: { rehypePlugins: [rehypeAffiliateLinks] },
   trailingSlash: 'never',
   build: {
     format: 'file'
